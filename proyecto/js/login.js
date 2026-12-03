@@ -25,7 +25,10 @@ export function iniciarSesion() {
         parametros: {correo, clave: md5(clave)},
         fSuccess: (resp) => {
             if(resp.code === 200){
-                alert("Bienvenido " + resp.data[0].NOMBRES + " " + resp.data[0].APELLIDOS+"\nUsuario: " + resp.data[0].USER + "\nToken: " + resp.token);
+                localStorage.setItem("token", resp.token);
+                localStorage.setItem("iduser", JSON.stringify(resp.data[0].ID));
+                localStorage.setItem("usuario", JSON.stringify( resp.data[0].NOMBRES + " " + resp.data[0].APELLIDOS));
+                ir("panel.html?t="+resp.token);
             }else{
                 alert("Error: " + resp.msg);
             }
