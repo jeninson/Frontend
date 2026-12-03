@@ -2,6 +2,7 @@
     header('Access-Control-Allow-Origin: *');
     header('Content-Type: application/json; charset=utf-8');
     include_once('LoginController.php');
+    include_once('../SessionManager.php');
     try{
         if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $_POST = json_decode(file_get_contents('php://input'), true);
@@ -17,8 +18,11 @@
                 
                 $resultado = $loginController->autenticarUsuario();              
                 if(count($resultado) > 0){
+                    //Generar token
+                    $sesion = new SessionManager();
+                    $token = $sesion->obtenerToken($resultado[0]['NOMBRES']." ".$resultado[0]['APELLIDOS'], $resultado[0]['ID']);
                     http_response_code(200);
-                    echo json_encode(['code' => 200, 'msg' => 'Inicio de sesión exitoso', 'data' => $resultado]);
+                    echo json_encode(['code' => 200, 'msg' => 'Inicio de sesión exitoso', 'token' => $token, 'data' => $resultado]);
                 }else{
                     http_response_code(401);
                     echo json_encode(['code' => 401, 'msg' => 'Las credenciales son inválidas']);

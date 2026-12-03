@@ -32,7 +32,7 @@
             // Hacer petición a la base de datos para validar las credenciales
             $conn = Conexion::obtenerConexion();
             // Consulta SQL para verificar las credenciales
-            $sql = "SELECT ID, NOMBRES, APELLIDOS, USER, EMAIL FROM `usuarios` WHERE (EMAIL=:usuario OR USER=:usuario) AND PASSWORD=:clave";
+            $sql = "CALL autenticarUsuario(:usuario, :clave)";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':usuario', $correo);
             $stmt->bindParam(':clave', $clave);

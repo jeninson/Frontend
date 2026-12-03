@@ -25,7 +25,7 @@ export function iniciarSesion() {
         parametros: {correo, clave: md5(clave)},
         fSuccess: (resp) => {
             if(resp.code === 200){
-                alert("Bienvenido " + resp.data[0].NOMBRES + " " + resp.data[0].APELLIDOS);
+                alert("Bienvenido " + resp.data[0].NOMBRES + " " + resp.data[0].APELLIDOS+"\nUsuario: " + resp.data[0].USER + "\nToken: " + resp.token);
             }else{
                 alert("Error: " + resp.msg);
             }
